@@ -439,18 +439,59 @@ function shareImage(item){
  ctx.fillText("— "+item.author,540,y+65);
  ctx.fillText(item.category.toLocaleUpperCase("tr"),540,1580);
  ctx.font="20px Georgia";ctx.fillText("YANKI",540,1740);
- canvas.toBlob(async blob=>{
-  if(!blob){toast("Görsel oluşturulamadı.");return}
-  const file=new File([blob],"yanki-soz.png",{type:"image/png"});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-   try{await navigator.share({files:[file],title:"YANKI",text:"Bazı sözler unutulmaz."})}
-   catch(e){if(e.name!=="AbortError")toast("Paylaşım açılamadı.")}
-  }else{
-   const url=URL.createObjectURL(blob);const a=document.createElement("a");
-   a.href=url;a.download="yanki-soz.png";a.click();URL.revokeObjectURL(url);
-   toast("Görsel kaydedildi. Galerinden paylaşabilirsin.");
+ canvas.toBlob(blob=>{
+  if(!blob){
+    toast("Görsel oluşturulamadı.");
+    return;
   }
- },"image/png");
+
+  const file = new File(
+    [blob],
+    "yanki-soz.png",
+    {type:"image/png"}
+  );
+
+  let btn = document.getElementById("yankiShareReady");
+
+  if(!btn){
+    btn = document.createElement("button");
+    btn.id = "yankiShareReady";
+    btn.className = "primary";
+    btn.style.cssText =
+      "position:fixed;bottom:75px;left:50%;transform:translateX(-50%);z-index:9999;padding:16px 24px;border-radius:30px;border:0;";
+    document.body.appendChild(btn);
+  }
+
+  btn.textContent = "Şimdi paylaş";
+  btn.style.display = "block";
+
+  btn.onclick = async function(){
+    try{
+      if(navigator.share && navigator.canShare &&
+         navigator.canShare({files:[file]})){
+        await navigator.share({
+          files:[file],
+          title:"YANKI",
+          text:"Bazı sözler unutulmaz."
+        });
+      }else{
+        const url = URL.createObjectURL(file);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "yanki-soz.png";
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+        toast("Görsel kaydedildi.");
+      }
+    }catch(e){
+      if(e.name !== "AbortError"){
+        toast("Paylaşım açılamadı.");
+      }
+    }
+  };
+
+  toast("Görsel hazır. Şimdi paylaş düğmesine bas.");
+}, "image/png");
 }
 
 function fillNoteQuotes(){
