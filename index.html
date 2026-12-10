@@ -3,174 +3,544 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee9df">
 <title>YANKI — Bazı sözler unutulmaz.</title>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-body {
-  background: #f4f0e8;
-  color: #34332f;
-  font-family: Arial, sans-serif;
-  padding: 24px;
-}
-.container {
-  max-width: 650px;
-  margin: auto;
-}
-header {
-  padding: 20px 0;
-  border-bottom: 1px solid #ded6ca;
-}
-.logo {
-  font-family: Georgia, serif;
-  font-size: 34px;
-  letter-spacing: 7px;
-}
-.slogan {
-  color: #82796d;
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin-top: 8px;
-}
-.date {
-  margin-top: 35px;
-  color: #82796d;
-  font-size: 12px;
-}
-h1 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  font-size: 27px;
-  line-height: 1.4;
-  margin: 15px 0 25px;
-}
-.quote-card {
-  background: #e5dccf;
-  border-radius: 16px;
-  padding: 28px;
-}
-.label {
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: #756b5e;
-}
-.quote {
-  font-family: Georgia, serif;
-  font-size: 25px;
-  line-height: 1.5;
-  margin: 25px 0;
-}
-.author {
-  color: #756b5e;
-  font-size: 13px;
-  border-top: 1px solid #c9bba9;
-  padding-top: 18px;
-}
-.actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 18px;
-  margin-top: 20px;
-}
-button {
-  border: none;
-  background: transparent;
-  color: #51483d;
-  font-size: 14px;
-  cursor: pointer;
-  padding: 8px;
-}
-h2 {
-  font-family: Georgia, serif;
-  font-size: 21px;
-  font-weight: normal;
-  margin: 38px 0 18px;
-}
-.categories {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.category {
-  background: white;
-  border-radius: 12px;
-  padding: 22px 18px;
-  font-family: Georgia, serif;
-  font-size: 18px;
-}
-.category small {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  color: #82796d;
-  margin-top: 8px;
-}
-footer {
-  text-align: center;
-  color: #82796d;
-  font-size: 12px;
-  padding: 35px 0 15px;
-}
+:root{--bg:#eee9df;--paper:#faf8f3;--ink:#292820;--muted:#817d72;--line:#d9d2c5;--dark:#37372f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{padding:25px 7%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;letter-spacing:7px;font-weight:bold}
+.tag{font-size:12px;color:var(--muted);font-style:italic}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 7%;border-bottom:1px solid var(--line)}
+nav button,.pill{border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 13px;border-radius:30px;font-size:12px}
+nav button.active,button.primary{background:var(--dark);color:white;border-color:var(--dark)}
+main{max-width:850px;margin:45px auto;padding:0 20px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,49px);font-weight:normal;margin:12px 0}
+.intro{color:var(--muted);line-height:1.8;font-size:14px}
+.feature{background:var(--paper);border:1px solid var(--line);padding:clamp(25px,6vw,55px);margin:30px 0;border-radius:3px}
+.quote{font-size:clamp(23px,4.5vw,36px);line-height:1.5;margin:15px 0 25px}
+.author{font-size:12px;color:var(--muted);letter-spacing:1px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}
+.actions button,.savebtn{border:1px solid var(--line);background:transparent;padding:10px 14px;color:var(--ink);border-radius:2px;font-size:12px}
+.actions button:hover,.pill:hover{background:#e8e2d7}
+.section{margin:48px 0}
+.section h2{font-size:25px;font-weight:normal}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cat{padding:22px;background:var(--paper);border:1px solid var(--line);text-align:left;color:var(--ink)}
+.cat strong{display:block;font-size:19px;font-weight:normal;margin-bottom:7px}
+.cat small{color:var(--muted)}
+.quote-list{display:grid;gap:10px;margin-top:20px}
+.quote-card{padding:20px;background:var(--paper);border:1px solid var(--line)}
+.quote-card p{font-size:19px;line-height:1.5}
+.quote-card small{color:var(--muted)}
+input,textarea,select{width:100%;padding:13px;background:var(--paper);border:1px solid var(--line);color:var(--ink);margin:8px 0}
+textarea{min-height:130px;resize:vertical}
+.panel{background:var(--paper);padding:25px;border:1px solid var(--line);margin:20px 0}
+.hidden{display:none!important}
+.note{border-bottom:1px solid var(--line);padding:15px 0}
+.note img{max-width:100%;max-height:220px;display:block;margin-top:10px}
+footer{text-align:center;padding:45px 15px;color:var(--muted);font-size:12px;letter-spacing:2px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:12px 20px;font-size:13px;display:none;z-index:10}
+@media(min-width:650px){.categories{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<main class="container">
 <header>
-  <div class="logo">YANKI</div>
-  <div class="slogan">BAZI SÖZLER UNUTULMAZ.</div>
+  <div>
+    <div class="logo">YANKI</div>
+    <div class="tag">Bazı sözler unutulmaz.</div>
+  </div>
+  <div class="eyebrow">KELİMELERİN İZİ</div>
 </header>
 
-<div class="date" id="date"></div>
-<h1>Bugün kendine güzel bir şey hatırlat.</h1>
+<nav>
+  <button class="active" data-page="home">Ana sayfa</button>
+  <button data-page="favorites">Favorilerim</button>
+  <button data-page="notes">Zamansız Sayfalar</button>
+  <button data-page="corner">Alıntı Köşesi</button>
+</nav>
 
-<section class="quote-card">
-  <div class="label">GÜNÜN ÖZEL SÖZÜ</div>
-  <div class="quote">“Bazen küçük bir cümle, büyük bir düşüncenin kapısını açar.”</div>
-  <div class="author">YANKI · ÖZGÜN SÖZ</div>
-  <div class="actions">
-    <button onclick="saveQuote()" id="favorite">♡ Kaydet</button>
-    <button onclick="copyQuote()">Kopyala</button>
+<main>
+<section id="home">
+  <div class="eyebrow">YANKI'YA HOŞ GELDİN</div>
+  <h1>Zamanın Söylemedikleri</h1>
+  <p class="intro">Bazen tek bir cümle, uzun bir hikâyeden daha fazlasını anlatır.</p>
+
+  <div class="feature">
+    <div class="eyebrow">GÜNÜN SÖZÜ</div>
+    <div class="quote" id="dailyQuote"></div>
+    <div class="author" id="dailyAuthor"></div>
+    <div class="actions">
+      <button onclick="copyDaily()">Sözü kopyala</button>
+      <button onclick="shareImage(daily)">Görsel olarak paylaş</button>
+      <button onclick="randomQuote()">Bir söz daha</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="eyebrow">KEŞFET</div>
+    <h2>Sözlerin dünyası</h2>
+    <p class="intro">Her duygunun anlatacak bir hikâyesi vardır.</p>
+    <div class="categories" id="categories"></div>
+  </div>
+  <div class="section">
+    <div class="eyebrow">BUGÜNÜN KÜÇÜK HATIRLATMASI</div>
+    <h2>Her şeyin bir zamanı var.</h2>
+    <p class="intro">Kendine zaman tanı. Bazı cevaplar acele etmeden bulunur.</p>
   </div>
 </section>
 
-<h2>Kelimelerin dünyası</h2>
-<section class="categories">
-  <div class="category">Hayat<small>Yaşamın içinden</small></div>
-  <div class="category">Umut<small>Yeni başlangıçlar</small></div>
-  <div class="category">Sabır<small>Zaman ve emek</small></div>
-  <div class="category">Bilgelik<small>Derin düşünceler</small></div>
-  <div class="category">Başarı<small>Hayaller ve hedefler</small></div>
-  <div class="category">Duygular<small>İçimizden geçenler</small></div>
+<section id="categoryPage" class="hidden">
+  <button class="pill" onclick="showPage('home')">← Ana sayfa</button>
+  <div class="eyebrow" style="margin-top:30px">KATEGORİ</div>
+  <h1 id="categoryTitle"></h1>
+  <p class="intro" id="categoryDesc"></p>
+  <div id="quoteList" class="quote-list"></div>
 </section>
 
-<footer>YANKI · Bazı sözler unutulmaz.</footer>
+<section id="favorites" class="hidden">
+  <div class="eyebrow">SAKLA VE GERİ DÖN</div>
+  <h1>Favorilerim</h1>
+  <p class="intro">Beğendiğin sözler burada birikir.</p>
+  <div id="favoriteList" class="quote-list"></div>
+</section>
+
+<section id="notes" class="hidden">
+  <div class="eyebrow">KENDİ SATIRLARIN</div>
+  <h1>Zamansız Sayfalar</h1>
+  <p class="intro">Hissettiklerini, anılarını ve düşüncelerini sakla.</p>
+  <p class="intro"><i>Bazen kelimeler, anlatamadıklarımızı anlatır.</i></p>
+  <div class="panel">
+    <label class="eyebrow" for="noteTitle">SAYFANA BİR BAŞLIK VER</label>
+    <input id="noteTitle" placeholder="Bugünün adı...">
+    <label class="eyebrow" for="noteText">DÜŞÜNCELERİN</label>
+    <textarea id="noteText" placeholder="Bugün içinden neler geçiyor?"></textarea>
+    <label class="eyebrow" for="notePhoto">BİR FOTOĞRAF EKLE (İSTEĞE BAĞLI)</label>
+    <input id="notePhoto" type="file" accept="image/*">
+    <label class="eyebrow" for="noteAttached">İSTERSEN BİR YANKI SÖZÜ EKLE</label>
+    <select id="noteAttached"><option value="">Söz ekleme</option></select>
+    <button class="primary savebtn" onclick="saveNote()">Sayfayı kaydet</button>
+  </div>
+  <div class="section">
+    <h2>Eski sayfaların</h2>
+    <div id="savedNotes"></div>
+  </div>
+</section>
+
+<section id="corner" class="hidden">
+  <div class="eyebrow">SÖZLER BULUŞSUN</div>
+  <h1>Alıntı Köşesi</h1>
+  <p class="intro">Aklında kalan, sana dokunan bir sözü buraya bırak.</p>
+  <div class="panel">
+    <textarea id="communityQuote" placeholder="Paylaşmak istediğin söz..."></textarea>
+    <input id="communityAuthor" placeholder="Yazar (biliyorsan)">
+    <button class="primary savebtn" onclick="saveCommunity()">Sözümü kaydet</button>
+    <p class="intro">Şimdilik gönderilerin yalnızca bu cihazda görünür. Herkesin görebileceği ortak paylaşım alanı için sonraki aşamada veritabanı kuracağız.</p>
+  </div>
+  <h2>Bu cihazdaki paylaşımlar</h2>
+  <div id="communityList" class="quote-list"></div>
+</section>
 </main>
 
+<footer>YANKI · BAZI SÖZLER UNUTULMAZ.</footer>
+<div id="toast"></div>
+
 <script>
-const today = new Date();
-document.getElementById("date").textContent =
-  today.toLocaleDateString("tr-TR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  }).toLocaleUpperCase("tr-TR");
+const raw = {
+"Hayat": [
+"Hayat, bazen küçük bir anın içine koca bir ömür saklar.",
+"Her sabah, yeniden başlamak için sessiz bir davettir.",
+"Yolunu bulmak için önce yürümeyi göze almalısın.",
+"Yaşamak, her şeye rağmen anlam aramaktır.",
+"En uzun yolculuk, insanın kendine yaptığı yolculuktur.",
+"Zaman geçer; geriye yaşadıklarımızın izi kalır.",
+"Hayatın güzelliği, her şeyin kusursuz olmasında değildir.",
+"Bazen durmak da yol almanın bir parçasıdır.",
+"Her gün, hikâyene eklenen yeni bir sayfadır.",
+"İnsan, gördüklerinden çok anlam verdikleriyle yaşar.",
+"Bir pencereyi kapatmak, bütün gökyüzünü kaybetmek değildir.",
+"Hayat, beklenmedik küçük güzelliklerle doludur.",
+"Her cevap, yeni bir sorunun kapısını aralayabilir.",
+"Geçmiş bir öğretmendir; yaşanacak yer değildir.",
+"İnsan bazen kendini en sessiz anında duyar.",
+"Yol değişebilir; yürümeye devam etmek sana kalır.",
+"Bir günün değeri, içine sığdırdığın anlamdadır.",
+"Hayatın her mevsiminin ayrı bir dili vardır.",
+"Her şey hemen anlaşılmak zorunda değildir.",
+"Yaşamak, yeniden denemeye açık kalmaktır."
+],
+"Umut": [
+"Umut, karanlıkta bile yönünü arayan küçük bir ışıktır.",
+"Henüz bitmedi; hikâyenin devamı var.",
+"Bir ihtimal, bazen insana yeniden güç verir.",
+"Sabahın geleceğini gece değiştiremez.",
+"Umut etmek, güzel günlere yer açmaktır.",
+"En sessiz tohumlar bile bir gün filizlenir.",
+"Bugün zor olabilir; yarın henüz yazılmadı.",
+"Bir kapı kapanınca dünya sona ermez.",
+"İçinde küçücük bir ışık varsa yol vardır.",
+"Beklemek değil, inanarak ilerlemek umut verir.",
+"Her bahar, sabrın başka bir anlatımıdır.",
+"Yarın, bugünün bilmediği güzellikleri taşıyabilir.",
+"Umut, kalbin vazgeçmemek için bulduğu sebeptir.",
+"Bir adım, uzak görünen yolları başlatır.",
+"Bulutlar gökyüzünün tamamı değildir.",
+"İyi şeyler bazen sessizce büyür.",
+"Henüz görmediğin güzelliklere de yer bırak.",
+"Bir gün, bugün uzak görünen şey yakınlaşabilir.",
+"İçindeki ışığı küçük görme.",
+"Her başlangıç, bir ihtimalin kabulüdür."
+],
+"Sabır": [
+"Sabır, zamanın önünde sakin kalabilmektir.",
+"Her şey kendi mevsiminde güzelleşir.",
+"Büyümek, beklerken de öğrenebilmektir.",
+"Yavaş ilerlemek, hiç ilerlememek değildir.",
+"Bazı yollar aceleye gelmez.",
+"Sabır, umudu sessizce taşımaktır.",
+"Her düğüm, dikkatle çözülecek bir hikâyedir.",
+"Zaman, bazı cevapları olgunlaştırır.",
+"Bir ağacın gölgesi, yılların sabrını taşır.",
+"Bugün gösterdiğin emek yarının temelidir.",
+"Her şeyin hemen olması gerekmez.",
+"Beklemek bazen kendine güvenmektir.",
+"Zor günler de takvimden bir gün olarak geçer.",
+"İlerlemek için bazen nefes almak gerekir.",
+"Sabır, vazgeçmeden yeniden denemektir.",
+"En sağlam kökler görünmeden büyür.",
+"Her mevsim aynı hızla gelmez.",
+"Sakinlik, gücün başka bir biçimidir.",
+"Zamanı zorlamak, çiçeği erkenden açtırmaz.",
+"Emek ve sabır, sessiz bir anlaşmadır."
+],
+"Bilgelik": [
+"Her bildiğini söylemek, her düşündüğünü bilmek değildir.",
+"Dinlemek, anlamanın ilk adımıdır.",
+"İnsan kendine sormadığı sorularla büyüyemez.",
+"Bilgi kapıyı açar; anlayış içeri girer.",
+"Her sessizlik boşluk değildir.",
+"Yanıldığını kabul etmek de bir öğrenme biçimidir.",
+"Bir fikri anlamak, ona katılmak zorunda olmak değildir.",
+"En iyi cevap bazen iyi bir sorudur.",
+"Az konuşup çok dinlemek insana yeni pencereler açar.",
+"Tecrübe, zamanın bıraktığı nottur.",
+"Her insanın bilmediği bir şey vardır.",
+"Gerçek güç, kendini yönetebilmektir.",
+"Öğrenmek, merakın hiç bitmemesidir.",
+"Bir düşünceyi değiştirmek, gelişmenin işaretidir.",
+"Anlamak için bazen kendi yerinden çıkmalısın.",
+"Her görünen, göründüğü kadar değildir.",
+"Akıl sorar, kalp anlam arar.",
+"Bilgelik, sınırlarını tanımakla başlar.",
+"İnsan, öğrendikçe bilmediklerini fark eder.",
+"Doğru söz, doğru zamanda anlam kazanır."
+],
+"Başarı": [
+"Büyük sonuçlar, küçük adımların birikimidir.",
+"Başlamak, mükemmel olmaktan daha değerlidir.",
+"Emek, hayalin dünyaya attığı ilk imzadır.",
+"Her tekrar, biraz daha güçlenmektir.",
+"Başarı, kendi dünkü hâlini aşabilmektir.",
+"Bir hedef, ona ayrılan zamanla büyür.",
+"Disiplin, isteğin azaldığı günlerde de yol gösterir.",
+"Bugünün emeği yarının imkânıdır.",
+"Yanlışlar, doğru yolu öğrenmenin parçalarıdır.",
+"İlerleme her zaman gürültülü olmaz.",
+"Hayalini planla, planını adımlara böl.",
+"Vazgeçmediğin her deneme sana bir şey öğretir.",
+"Yetenek başlangıçtır; emek onu geliştirir.",
+"Zor bir konu, öğrenilemez bir konu değildir.",
+"Başlamak için bütün cevapları bilmen gerekmez.",
+"Kendine verdiğin sözü tutmak da başarıdır.",
+"Her gün biraz ilerlemek, hiç başlamamaktan iyidir.",
+"Çabanın değeri yalnızca sonuçla ölçülmez.",
+"Odaklandığın şey büyümeye başlar.",
+"Bir hedefe ulaşmak, önce ona yönelmektir."
+],
+"Duygular": [
+"Her duygu, içinde anlaşılmayı bekleyen bir cümle taşır.",
+"İnsan bazen kendi kalbine geç kalır.",
+"Anlatamadıklarımız da içimizde bir yer bulur.",
+"Bir anı, yıllar sonra bile sesini duyurabilir.",
+"Kalbin dili her zaman kelimelerden oluşmaz.",
+"Özlemek, zamanın içindeki bir izi fark etmektir.",
+"Bazen insan yalnızca anlaşılmak ister.",
+"Sevinç de hüzün de insanın hikâyesine dahildir.",
+"Bir duyguyu anlamak, onu susturmak değildir.",
+"İçinden geçenleri yazmak, kendine kulak vermektir.",
+"Bazı anlar fotoğraflardan daha uzun yaşar.",
+"Kalabalıkta bile insan kendi sesini arayabilir.",
+"Her kırgınlık, söylenmemiş bir cümle değildir.",
+"Duygular gelir ve değişir; insan öğrenmeye devam eder.",
+"Bir hatıra, küçük bir ayrıntıda saklanabilir.",
+"İçten gelen bir söz, uzun açıklamalardan daha derindir.",
+"Anlamak bazen cevap vermeden dinlemektir.",
+"Her kalbin kendine ait bir mevsimi vardır.",
+"Bazen sessizlik, düşüncelere yer açar.",
+"Kendini dinlemek de cesaret ister."
+],
+"Aşk": [
+"Aşk, bir insanın varlığında dünyayı biraz başka görmektir.",
+"Bazı karşılaşmalar, insanın hafızasında uzun süre kalır.",
+"Sevgi, birini olduğu gibi tanımaya çalışmaktır.",
+"Bir bakış, bazen uzun bir konuşmanın yerini tutar.",
+"Kalbe dokunan şey her zaman büyük sözler değildir.",
+"Sevmek, bir insanın iyiliğini içtenlikle dilemektir.",
+"Bazı isimler, bir şarkının içinde yeniden duyulur.",
+"Yakınlık bazen aynı sessizliği paylaşabilmektir.",
+"Sevgi, karşılıklı saygıyla güzelleşir.",
+"Bir anı, kalpte kendine küçük bir yer bulabilir.",
+"Aşk, yalnızca hissetmek değil, anlamaya da çalışmaktır.",
+"Bir insanı tanımak, onun dünyasına dikkatle bakmaktır.",
+"Sevgi, özgürlüğe de yer bırakır.",
+"Her güzel hikâye aynı şekilde devam etmek zorunda değildir.",
+"Kalbin hatırladığı bazı anlar kelimelere sığmaz.",
+"Bir gülüş, sıradan bir günü hatıraya dönüştürebilir.",
+"Sevgi, incitmemeyi önemsemektir.",
+"Bazen bir şarkı, eski bir duygunun kapısını aralar.",
+"Birini sevmek, kendini unutmamakla da mümkündür.",
+"Gerçek yakınlık, güvenin üzerinde büyür.",
+"Her kalbin anlatamadığı bir hikâyesi vardır.",
+"Birlikte susabilmek de güzel bir anlaşmadır.",
+"Sevgi, emek ve nezaketle anlam kazanır.",
+"Bazı anlar geçer; bıraktığı his uzun kalır.",
+"Bir insanın mutluluğunu dilemek de sevgidir.",
+"Kalbin güzelliği, davranışlara yansır.",
+"Sevgi, birini değiştirmeye çalışmadan tanımaktır.",
+"Her karşılaşma bir ömür sürmez; bazıları iz bırakır.",
+"Bir hatıranın değeri, yaşandığı zamandan fazlasıdır.",
+"En güzel bağlar, karşılıklı güvenle kurulur."
+]
+};
 
-function saveQuote() {
-  const button = document.getElementById("favorite");
-  button.textContent = button.textContent.includes("Kaydet")
-    ? "♥ Kaydedildi"
-    : "♡ Kaydet";
+const descriptions={
+"Hayat":"Yaşama, zamana ve insanın yolculuğuna dair sözler.",
+"Umut":"Yeniden başlamak ve güzel ihtimallere inanmak üzerine.",
+"Sabır":"Beklemek, emek vermek ve zamanın dilini anlamak üzerine.",
+"Bilgelik":"Düşünmek, öğrenmek ve anlamak üzerine.",
+"Başarı":"Hayaller, hedefler ve emek üzerine.",
+"Duygular":"İçimizde kalan cümleler ve hisler üzerine.",
+"Aşk":"Sevgiye, yakınlığa ve kalpte kalan anlara dair."
+};
+
+const data={};
+Object.keys(raw).forEach(cat=>{
+ data[cat]=raw[cat].map((quote,i)=>({id:cat+"-"+i,category:cat,quote,author:"YANKI"}));
+});
+const all=Object.values(data).flat();
+let daily=all[new Date().getDate()%all.length];
+
+function toast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;t.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display="none",2300);
+}
+function getStore(key,fallback=[]){
+ try{return JSON.parse(localStorage.getItem(key))||fallback}catch(e){return fallback}
+}
+function setStore(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function renderDaily(){
+ document.getElementById("dailyQuote").textContent="“"+daily.quote+"”";
+ document.getElementById("dailyAuthor").textContent="— "+daily.author;
+}
+function randomQuote(){
+ daily=all[Math.floor(Math.random()*all.length)];
+ renderDaily();
+}
+function quoteText(item){return "“"+item.quote+"”\n— "+item.author+" · YANKI"}
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);toast("Kopyalandı.")}catch(e){
+  const area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();toast("Kopyalandı.")
+ }
+}
+function copyDaily(){copyText(quoteText(daily))}
+function isFav(id){return getStore("yanki-favs").includes(id)}
+function toggleFav(id){
+ let fav=getStore("yanki-favs");
+ fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];
+ setStore("yanki-favs",fav);
+ renderFavorites();
+ renderCategory(currentCategory);
+ toast(fav.includes(id)?"Favorilere eklendi.":"Favorilerden çıkarıldı.");
+}
+function quoteCard(item){
+ const el=document.createElement("article");el.className="quote-card";
+ const p=document.createElement("p");p.textContent="“"+item.quote+"”";
+ const sm=document.createElement("small");sm.textContent="— "+item.author+" · "+item.category;
+ const actions=document.createElement("div");actions.className="actions";
+ const fav=document.createElement("button");fav.textContent=isFav(item.id)?"♥ Favoride":"♡ Favoriye ekle";fav.onclick=()=>toggleFav(item.id);
+ const copy=document.createElement("button");copy.textContent="Kopyala";copy.onclick=()=>copyText(quoteText(item));
+ const share=document.createElement("button");share.textContent="Görsel paylaş";share.onclick=()=>shareImage(item);
+ actions.append(fav,copy,share);el.append(p,sm,actions);return el;
+}
+function renderCategories(){
+ const box=document.getElementById("categories");box.innerHTML="";
+ Object.keys(data).forEach(cat=>{
+  const b=document.createElement("button");b.className="cat";
+  const strong=document.createElement("strong");strong.textContent=cat;
+  const small=document.createElement("small");small.textContent=data[cat].length+" söz · Keşfet";
+  b.append(strong,small);b.onclick=()=>showCategory(cat);box.append(b);
+ });
+}
+let currentCategory="";
+function showCategory(cat){
+ currentCategory=cat;
+ document.getElementById("categoryTitle").textContent=cat;
+ document.getElementById("categoryDesc").textContent=descriptions[cat];
+ renderCategory(cat);showPage("categoryPage");
+}
+function renderCategory(cat){
+ const box=document.getElementById("quoteList");if(!box)return;
+ box.innerHTML="";(data[cat]||[]).forEach(item=>box.append(quoteCard(item)));
+}
+function renderFavorites(){
+ const box=document.getElementById("favoriteList");if(!box)return;
+ box.innerHTML="";
+ const fav=getStore("yanki-favs");
+ const items=all.filter(x=>fav.includes(x.id));
+ if(!items.length){box.textContent="Henüz favori sözün yok. Beğendiğin sözleri burada saklayabilirsin.";return}
+ items.forEach(item=>box.append(quoteCard(item)));
+}
+function showPage(page){
+ ["home","categoryPage","favorites","notes","corner"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==page));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="favorites")renderFavorites();
+ if(page==="notes")renderNotes();
+ if(page==="corner")renderCommunity();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+function shareImage(item){
+ const canvas=document.createElement("canvas");
+ canvas.width=1080;canvas.height=1920;
+ const ctx=canvas.getContext("2d");
+ ctx.fillStyle="#eee9df";ctx.fillRect(0,0,1080,1920);
+ ctx.strokeStyle="#cfc6b7";ctx.lineWidth=2;ctx.strokeRect(65,65,950,1790);
+ ctx.fillStyle="#37372f";ctx.textAlign="center";
+ ctx.font="bold 48px Georgia";ctx.fillText("Y A N K I",540,250);
+ ctx.fillStyle="#817d72";ctx.font="italic 25px Georgia";ctx.fillText("Bazı sözler unutulmaz.",540,305);
+ ctx.fillStyle="#292820";ctx.font="58px Georgia";
+ const words=item.quote.split(" ");let lines=[],line="";
+ words.forEach(word=>{
+  const test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>800){lines.push(line);line=word}else line=test;
+ });
+ if(line)lines.push(line);
+ const lineHeight=82;
+ let y=900-(lines.length*lineHeight)/2;
+ lines.forEach(l=>{ctx.fillText(l,540,y);y+=lineHeight});
+ ctx.fillStyle="#817d72";ctx.font="28px Georgia";
+ ctx.fillText("— "+item.author,540,y+65);
+ ctx.fillText(item.category.toLocaleUpperCase("tr"),540,1580);
+ ctx.font="20px Georgia";ctx.fillText("YANKI",540,1740);
+ canvas.toBlob(async blob=>{
+  if(!blob){toast("Görsel oluşturulamadı.");return}
+  const file=new File([blob],"yanki-soz.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:"YANKI",text:"Bazı sözler unutulmaz."})}
+   catch(e){if(e.name!=="AbortError")toast("Paylaşım açılamadı.")}
+  }else{
+   const url=URL.createObjectURL(blob);const a=document.createElement("a");
+   a.href=url;a.download="yanki-soz.png";a.click();URL.revokeObjectURL(url);
+   toast("Görsel kaydedildi. Galerinden paylaşabilirsin.");
+  }
+ },"image/png");
 }
 
-function copyQuote() {
-  const quote = document.querySelector(".quote").textContent.trim();
-  navigator.clipboard.writeText(quote)
-    .then(() => alert("Söz kopyalandı!"))
-    .catch(() => alert("Kopyalama desteklenmiyor."));
+function fillNoteQuotes(){
+ const s=document.getElementById("noteAttached");
+ all.forEach(item=>{
+  const o=document.createElement("option");o.value=item.id;
+  o.textContent=item.category+" — "+item.quote;s.append(o);
+ });
 }
+function compressPhoto(file){
+ return new Promise((resolve,reject)=>{
+  if(!file){resolve("");return}
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const canvas=document.createElement("canvas");
+    const scale=Math.min(1,1000/Math.max(img.width,img.height));
+    canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",0.65));
+   };
+   img.onerror=reject;img.src=reader.result;
+  };
+  reader.onerror=reject;reader.readAsDataURL(file);
+ });
+}
+async function saveNote(){
+ const title=document.getElementById("noteTitle").value.trim();
+ const text=document.getElementById("noteText").value.trim();
+ const file=document.getElementById("notePhoto").files[0];
+ const quoteId=document.getElementById("noteAttached").value;
+ if(!title&&!text&&!file){toast("Önce sayfana bir şeyler yaz.");return}
+ try{
+  const photo=await compressPhoto(file);
+  const notes=getStore("yanki-notes");
+  notes.unshift({id:Date.now(),title,text,photo,quoteId,date:new Date().toLocaleString("tr-TR")});
+  setStore("yanki-notes",notes);
+  document.getElementById("noteTitle").value="";
+  document.getElementById("noteText").value="";
+  document.getElementById("notePhoto").value="";
+  document.getElementById("noteAttached").value="";
+  renderNotes();toast("Sayfan kaydedildi.");
+  const surprise=all[Math.floor(Math.random()*all.length)];
+  setTimeout(()=>alert("Bugün sana YANKI'dan küçük bir söz:\n\n“"+surprise.quote+"”"),250);
+ }catch(e){toast("Fotoğraf çok büyük olabilir. Başka bir fotoğraf dene.")}
+}
+function renderNotes(){
+ const box=document.getElementById("savedNotes");box.innerHTML="";
+ const notes=getStore("yanki-notes");
+ if(!notes.length){box.textContent="Henüz kaydedilmiş sayfan yok.";return}
+ notes.forEach(n=>{
+  const div=document.createElement("div");div.className="note";
+  const h=document.createElement("h3");h.textContent=n.title||"İsimsiz sayfa";
+  const date=document.createElement("small");date.textContent=n.date;
+  const p=document.createElement("p");p.textContent=n.text;
+  div.append(h,date,p);
+  if(n.quoteId){const q=all.find(x=>x.id===n.quoteId);if(q){const qp=document.createElement("i");qp.textContent="“"+q.quote+"”";div.append(qp)}}
+  if(n.photo){const im=document.createElement("img");im.src=n.photo;im.alt="Sayfaya eklenen fotoğraf";div.append(im)}
+  const del=document.createElement("button");del.className="pill";del.textContent="Sayfayı sil";
+  del.onclick=()=>{if(confirm("Bu sayfayı silmek istiyor musun?")){setStore("yanki-notes",getStore("yanki-notes").filter(x=>x.id!==n.id));renderNotes();toast("Sayfa silindi.")}};
+  div.append(del);box.append(div);
+ });
+}
+function saveCommunity(){
+ const quote=document.getElementById("communityQuote").value.trim();
+ const author=document.getElementById("communityAuthor").value.trim();
+ if(!quote){toast("Önce bir söz yaz.");return}
+ const posts=getStore("yanki-community");
+ posts.unshift({quote,author,date:new Date().toLocaleDateString("tr-TR")});
+ setStore("yanki-community",posts);
+ document.getElementById("communityQuote").value="";
+ document.getElementById("communityAuthor").value="";
+ renderCommunity();toast("Bu cihazdaki listeye eklendi.");
+}
+function renderCommunity(){
+ const box=document.getElementById("communityList");box.innerHTML="";
+ const posts=getStore("yanki-community");
+ if(!posts.length){box.textContent="Henüz paylaşım yok. İlk sözü sen bırakabilirsin.";return}
+ posts.forEach(post=>{
+  const div=document.createElement("article");div.className="quote-card";
+  const p=document.createElement("p");p.textContent="“"+post.quote+"”";
+  const sm=document.createElement("small");sm.textContent="— "+(post.author||"İsimsiz")+" · "+post.date;
+  div.append(p,sm);box.append(div);
+ });
+}
+renderCategories();
+renderDaily();
+fillNoteQuotes();
+renderFavorites();
 </script>
 </body>
 </html>
